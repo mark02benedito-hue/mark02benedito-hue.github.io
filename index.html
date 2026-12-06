@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark Benedito · Websites, software and video for small businesses</title>
+<meta name="description" content="I build websites, small software tools, spreadsheet automations and short videos for small businesses. Based in Marikina, working with clients anywhere.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF6A2B'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%230E0D0B'%3EMB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E0D0B; --ink-2:#181613; --ink-3:#25221D; --line:#2F2B25;
+    --cream:#F3EDE2; --cream-2:#B9B0A2; --cream-3:#7D766B;
+    --hot:#FF6A2B; --hot-2:#FF8F5E;
+    --display:"Bricolage Grotesque",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif;
+    --sans:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+    --wrap:min(1200px,calc(100% - 48px)); --r:20px;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--cream);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body.locked{overflow:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:6px}
+  .wrap{width:var(--wrap);margin-inline:auto}
+  h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.98}
+  .it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--hot)}
+  .kicker{font:500 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cream-3)}
+  .kicker b{color:var(--hot);font-weight:500}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  /* ============ INTRO ============ */
+  #intro{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;grid-template-rows:auto 1fr auto;
+    clip-path:inset(0 0 0 0);transition:clip-path 1s cubic-bezier(.77,0,.18,1)}
+  #intro.out{clip-path:inset(0 0 100% 0)}
+  #intro.gone{display:none}
+  #dots{position:absolute;inset:0;width:100%;height:100%}
+  .i-top,.i-bot{position:relative;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,48px)}
+  .mark{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--hot);color:var(--ink);font:800 15px var(--display);letter-spacing:-.02em}
+  .skip{font:500 13px var(--mono);color:var(--cream-2);padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(14,13,11,.6);backdrop-filter:blur(6px)}
+  .skip:hover{color:var(--cream);border-color:var(--cream-3)}
+  .i-mid{position:relative;display:grid;align-content:center;justify-items:center;text-align:center;padding:0 20px;pointer-events:none}
+  .i-mid > *{pointer-events:auto}
+  .hello{font:500 14px var(--mono);color:var(--cream-2);display:flex;gap:10px;align-items:center}
+  .pulse{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+  .q{font-size:clamp(46px,8.6vw,124px);margin:18px 0 10px;max-width:12ch}
+  .q .w{display:inline-block;opacity:0;transform:translateY(40%) rotate(4deg);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes up{to{opacity:1;transform:none}}
+  .typer{font:400 clamp(14px,1.4vw,17px) var(--mono);color:var(--cream-2);min-height:1.6em}
+  .typer .caret{display:inline-block;width:.6em;height:1.1em;background:var(--hot);vertical-align:-.18em;margin-left:2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(1100px,100%);margin-top:44px}
+  .choice{position:relative;text-align:left;padding:20px 20px 18px;border-radius:18px;background:rgba(24,22,19,.78);border:1px solid var(--line);backdrop-filter:blur(8px);
+    overflow:hidden;opacity:0;transform:translateY(16px);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards;transition:border-color .25s,transform .25s}
+  .choice::before{content:"";position:absolute;inset:0;background:var(--hot);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:0}
+  .choice > *{position:relative;z-index:1;transition:color .3s}
+  .choice .n{font:500 12px var(--mono);color:var(--cream-3)}
+  .choice .t{display:block;font:800 clamp(20px,1.9vw,26px)/1.05 var(--display);letter-spacing:-.03em;margin:28px 0 6px}
+  .choice .s{font-size:13.5px;color:var(--cream-2)}
+  .choice .arr{position:absolute;top:18px;right:18px;font-size:18px;transition:transform .3s}
+  .choice:hover,.choice:focus-visible{transform:translateY(-4px);border-color:var(--hot)}
+  .choice:hover::before,.choice:focus-visible::before{transform:none}
+  .choice:hover *,.choice:focus-visible *{color:var(--ink)}
+  .choice:hover .arr,.choice:focus-visible .arr{transform:translate(3px,-3px) rotate(-45deg)}
+  .i-bot{font:400 12.5px var(--mono);color:var(--cream-3)}
+  .i-bot kbd{font:inherit;padding:2px 7px;border:1px solid var(--line);border-radius:6px;color:var(--cream-2)}
+
+  /* ============ NAV ============ */
+  nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1200px,calc(100% - 28px));
+    display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 10px;border-radius:999px;
+    background:rgba(24,22,19,.72);border:1px solid var(--line);backdrop-filter:blur(14px)}
+  nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 15px var(--display)}
+  nav .mark{width:34px;height:34px;border-radius:50%;font-size:13px}
+  nav ul{display:flex;gap:4px;list-style:none;padding:0}
+  nav ul a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;font-size:14px;color:var(--cream-2)}
+  nav ul a:hover{background:var(--ink-3);color:var(--cream)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--hot);color:var(--ink);text-decoration:none;font:600 15px var(--sans);padding:14px 22px;border-radius:999px;transition:transform .2s,background .2s}
+  .btn:hover{background:var(--cream);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px var(--line)}
+  .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--cream);background:transparent}
+  nav .btn{padding:10px 18px;font-size:14px}
+
+  /* ============ HERO ============ */
+  .hero{min-height:100svh;display:grid;align-content:end;padding:140px 0 56px;position:relative;overflow:hidden}
+  .hero .glow{position:absolute;width:900px;height:900px;right:-300px;top:-300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,106,43,.22),transparent 62%);pointer-events:none;transition:transform .2s linear}
+  .hero h1{font-size:clamp(52px,10vw,156px);position:relative}
+  .hero h1 .row{display:block}
+  .hero-foot{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-top:48px;position:relative}
+  .hero-foot p{font-size:clamp(17px,1.5vw,20px);color:var(--cream-2);max-width:52ch}
+  .hero-foot .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .picked{display:none;margin-bottom:22px;font:500 13px var(--mono);color:var(--cream-2)}
+  .picked.on{display:inline-flex;gap:10px;align-items:center}
+  .picked button{text-decoration:underline;color:var(--hot)}
+
+  .marquee{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--ink-2)}
+  .track{display:flex;gap:44px;width:max-content;animation:slide 40s linear infinite;font:600 clamp(20px,2.4vw,30px) var(--display);letter-spacing:-.02em;color:var(--cream-3)}
+  .track span:nth-child(even){font-family:var(--serif);font-style:italic;font-weight:400;color:var(--hot)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  section{padding:120px 0}
+  .head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+  .head h2{font-size:clamp(40px,5.6vw,80px);margin-top:16px}
+  .head p{color:var(--cream-2);max-width:46ch;justify-self:end}
+
+  /* ============ SERVICES ============ */
+  .svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .svc{position:relative;padding:28px;border-radius:var(--r);background:var(--ink-2);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;
+    transition:border-color .3s,transform .3s,opacity .4s}
+  .svc:hover{transform:translateY(-4px);border-color:var(--cream-3)}
+  .svc .top{display:flex;justify-content:space-between;align-items:center}
+  .svc .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--ink-3);font-size:22px}
+  .svc h3{font-size:28px;margin-top:10px}
+  .svc p{color:var(--cream-2);font-size:15.5px}
+  .svc ul{list-style:none;padding:0;display:grid;gap:6px;font-size:14.5px;color:var(--cream-2)}
+  .svc li::before{content:"→ ";color:var(--hot)}
+  .svc .price{margin-top:auto;padding-top:16px;border-top:1px dashed var(--line);font-size:14px;color:var(--cream-2)}
+  .svc .price b{font:800 24px var(--display);color:var(--cream);letter-spacing:-.02em}
+  .svc .yours{display:none;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;background:var(--hot);color:var(--ink);padding:5px 9px;border-radius:999px}
+  body[data-need] .svc.reveal{opacity:.45}
+  body[data-need] .svc.match.reveal{opacity:1;border-color:var(--hot)}
+  body[data-need] .svc.match .yours{display:inline-block}
+
+  /* ============ WORK ============ */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .chip{padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--cream-2);transition:all .2s}
+  .chip:hover{border-color:var(--cream-3);color:var(--cream)}
+  .chip[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  .chip .c{font:500 11px var(--mono);opacity:.6;margin-left:4px}
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .tile{position:relative;border-radius:var(--r);background:var(--ink-2);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;
+    transition:opacity .4s,transform .4s,filter .4s}
+  .bento .tile.dim{opacity:.18;filter:grayscale(1);transform:scale(.985)}
+  .tile .pic{position:relative;overflow:hidden;background:var(--ink-3)}
+  .tile .pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .tile:hover .pic img{transform:scale(1.04)}
+  .tile .body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .tile h3{font-size:clamp(24px,2.3vw,34px)}
+  .tile p{color:var(--cream-2);font-size:15px}
+  .status{align-self:flex-start;font:500 11.5px var(--mono);letter-spacing:.04em;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--cream-2)}
+  .status.live::before{content:"● ";color:#4ADE80}
+  .status.wip::before{content:"● ";color:#FACC15}
+  .status.concept::before{content:"● ";color:#60A5FA}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+  .tag{font:500 11.5px var(--mono);padding:4px 9px;border-radius:7px;background:var(--ink-3);color:var(--cream-3)}
+  .tile a.more{color:var(--hot);font-weight:600;font-size:14.5px;text-decoration:none}
+  .tile a.more:hover{text-decoration:underline}
+  .s6{grid-column:span 6}.s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}
+  .feature{display:grid;grid-template-columns:1.3fr 1fr}
+  .feature .pic{min-height:420px}
+  .feature .body{padding:36px}
+  .stack3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px}
+  .stack3 img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;object-position:top}
+  .shorts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}
+  .shorts img{border-radius:12px;aspect-ratio:9/14;object-fit:cover;object-position:top}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}
+  .duo img{border-radius:12px;aspect-ratio:16/9;object-fit:cover}
+  .term{font:400 13px/1.7 var(--mono);color:var(--cream-2);background:#0A0908;border-radius:12px;margin:8px;padding:16px 18px;white-space:pre;overflow:auto}
+  .term .g{color:#4ADE80}.term .o{color:var(--hot)}
+
+  /* ============ PROCESS ============ */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .step{padding:26px;border-radius:var(--r);border:1px solid var(--line);position:relative;overflow:hidden}
+  .step .big{font:800 72px/1 var(--display);color:var(--ink-3);letter-spacing:-.05em;transition:color .3s}
+  .step:hover .big{color:var(--hot)}
+  .step h3{font-size:24px;margin:16px 0 8px}
+  .step p{color:var(--cream-2);font-size:15px}
+
+  /* ============ ABOUT ============ */
+  .about{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start}
+  .about .lead{font:600 clamp(26px,3vw,40px)/1.18 var(--display);letter-spacing:-.025em}
+  .about p.m{color:var(--cream-2)}
+  .about p.m+p.m{margin-top:16px}
+  .promises{list-style:none;padding:0;margin-top:26px;display:grid;gap:0;border-top:1px solid var(--line)}
+  .promises li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;color:var(--cream-2);font-size:15.5px}
+  .promises li span{font:500 12px var(--mono);color:var(--hot);padding-top:4px}
+
+  /* ============ CONTACT ============ */
+  .contact{padding:0 0 24px}
+  .cta-box{border-radius:32px;background:var(--hot);color:var(--ink);padding:clamp(40px,7vw,96px);position:relative;overflow:hidden}
+  .cta-box h2{font-size:clamp(46px,8vw,120px);max-width:11ch}
+  .cta-box .it{color:var(--ink)}
+  .cta-box p{max-width:50ch;margin-top:24px;font-size:18px;color:#3A1A08}
+  .cta-box .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
+  .cta-box .btn{background:var(--ink);color:var(--cream)}
+  .cta-box .btn:hover{background:var(--cream);color:var(--ink)}
+  .cta-box .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .cta-box .ring{position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;border:70px solid rgba(14,13,11,.08);pointer-events:none}
+  footer{padding:28px 0 40px;color:var(--cream-3);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before{animation:none!important;transition:none!important}
+    .q .w,.choice,.reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+  @media (max-width:980px){
+    .choices{grid-template-columns:1fr 1fr}
+    nav ul{display:none}
+    .hero-foot,.head,.about,.feature{grid-template-columns:1fr}
+    .hero-foot .ctas,.head p{justify-content:flex-start;justify-self:start}
+    .svcs{grid-template-columns:1fr 1fr}
+    .s4,.s3,.s2{grid-column:span 6}
+    .feature .pic{min-height:260px}
+    .steps{grid-template-columns:1fr 1fr}
+    section{padding:88px 0}
+  }
+  @media (max-width:600px){
+    .choices{gap:8px;margin-top:28px}
+    .choice{padding:14px}
+    .choice .t{margin:16px 0 4px;font-size:19px}
+    .choice .s{display:none}
+    .i-bot .hint{display:none}
+    .svcs,.steps{grid-template-columns:1fr}
+    .hero{padding-top:120px}
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- ================= INTERACTIVE OPENING SCREEN ================= -->
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introQ">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="i-top">
+    <span class="mark" aria-hidden="true">MB</span>
+    <button class="skip" id="skip">Skip intro →</button>
+  </div>
+  <div class="i-mid">
+    <p class="hello"><span class="pulse" aria-hidden="true"></span>Hi, I'm Mark. Available for new projects.</p>
+    <h1 class="q" id="introQ"><span class="w">What</span> <span class="w">are</span> <span class="w">we</span> <span class="w it">building?</span></h1>
+    <p class="typer" aria-hidden="true"><span id="typed"></span><span class="caret"></span></p>
+    <div class="choices" role="group" aria-label="Pick what you need">
+      <button class="choice" data-need="web" style="animation-delay:.9s"><span class="n">01</span><span class="arr" aria-hidden="true">→</span><span class="t">A website</span><span class="s">For your shop, resort, clinic or brand</span></button>
+      <button class="choice" data-need="software" style="animation-delay:1s"><span class="n">02</span><span class="arr" aria-hidden="true">→</span><span class="t">Custom software</span><span class="s">Apps, plugins, scripts, tools</span></button>
+      <button class="choice" data-need="automation" style="animation-delay:1.1s"><span class="n">03</span><span class="arr" aria-hidden="true">→</span><span class="t">Automation</span><span class="s">Excel and Sheets that do the work</span></button>
+      <button class="choice" data-need="video" style="animation-delay:1.2s"><span class="n">04</span><span class="arr" aria-hidden="true">→</span><span class="t">Video</span><span class="s">Shorts, ads, YouTube production</span></button>
+    </div>
+  </div>
+  <div class="i-bot">
+    <span>Marikina, PH · Working with clients anywhere</span>
+    <span class="hint">Press <kbd>1</kbd>–<kbd>4</kbd> to pick · <kbd>Esc</kbd> to skip</span>
+  </div>
+</div>
+
+<nav aria-label="Main">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true">MB</span>Mark Benedito</a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a class="btn" href="#contact">Start a project</a>
+</nav>
+
+<main>
+<header class="hero" id="top">
+  <div class="glow" id="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="picked" id="picked"><span>✓ Showing what fits: <b id="pickedName"></b></span><button id="clearPick">Show everything</button></p>
+    <p class="kicker"><b>●</b> Web developer · Automation · Video</p>
+    <h1 style="margin-top:22px;outline:none" tabindex="-1">
+      <span class="row" id="h1a">I build the things</span>
+      <span class="row" id="h1b">your business <span class="it">keeps</span></span>
+      <span class="row" id="h1c"><span class="it">putting off.</span></span>
+    </h1>
+    <div class="hero-foot">
+      <p>I make websites, small software tools, spreadsheet automations and short videos for small businesses and creators. I use AI to work fast, and I test everything myself before you see it. You get something that works and that you own, without a big agency bill.</p>
+      <div class="ctas">
+        <a class="btn" href="#contact">Get a free draft ↗</a>
+        <a class="btn ghost" href="#work">See my work</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Websites</span><span>that get you found</span><span>Python</span><span>tested before launch</span><span>Excel trackers</span><span>one-click reports</span><span>Short videos</span><span>hooks in 2 seconds</span><span>Lightroom plugins</span><span>you own it</span>
+    <span>Websites</span><span>that get you found</span><span>Python</span><span>tested before launch</span><span>Excel trackers</span><span>one-click reports</span><span>Short videos</span><span>hooks in 2 seconds</span><span>Lightroom plugins</span><span>you own it</span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="kicker"><b>01</b> / Services</p><h2>Pick what you need. <span class="it">I'll handle the rest.</span></h2></div>
+      <p>Clear prices, fixed scope, and you see a draft before you pay the balance. These are starting prices; tell me what you need and I'll quote it straight.</p>
+    </div>
+    <div class="svcs">
+      <article class="svc reveal" data-cat="web">
+        <div class="top"><span class="ico" aria-hidden="true">🌐</span><span class="yours">Your pick</span></div>
+        <h3>Websites for local businesses</h3>
+        <p>Resorts, cafés, clinics, salons, studios. People find you on Google and message you directly.</p>
+        <ul><li>Fast and mobile-friendly</li><li>Rates, photos, map, Messenger buttons</li><li>Booking form into your own Google Sheet</li><li>Basic SEO so you show up on Google</li></ul>
+        <p class="price">One page from <b>₱2,500</b><br>3–5 pages + booking form <b>₱5–8k</b></p>
+      </article>
+      <article class="svc reveal" data-cat="software">
+        <div class="top"><span class="ico" aria-hidden="true">⚙️</span><span class="yours">Your pick</span></div>
+        <h3>Custom software &amp; scripts</h3>
+        <p>Small tools that remove a boring job: desktop apps, plugins, Python scripts, data cleanup.</p>
+        <ul><li>Python, TypeScript, C#, Lua</li><li>Windows desktop apps and helpers</li><li>Plugins and mods for existing software</li><li>Automated tests so it keeps working</li></ul>
+        <p class="price">Small tasks from <b>₱1,500</b><br>Bigger builds quoted per project</p>
+      </article>
+      <article class="svc reveal" data-cat="automation">
+        <div class="top"><span class="ico" aria-hidden="true">📊</span><span class="yours">Your pick</span></div>
+        <h3>Excel &amp; Sheets automation</h3>
+        <p>Sales, inventory, expense and time trackers that do the math and build the report for you.</p>
+        <ul><li>Formulas, dashboards and charts</li><li>One-click weekly reports</li><li>Cleanup of messy sheets and CSVs</li><li>Google Forms connected to Sheets</li></ul>
+        <p class="price">From <b>₱1,500</b> per tracker</p>
+      </article>
+      <article class="svc reveal" data-cat="video">
+        <div class="top"><span class="ico" aria-hidden="true">🎬</span><span class="yours">Your pick</span></div>
+        <h3>Short videos &amp; product ads</h3>
+        <p>Vertical videos for TikTok, Reels and Shorts that hook in the first two seconds.</p>
+        <ul><li>Product ads and promos</li><li>Clips cut from long videos or podcasts</li><li>Big captions, music, sound effects</li><li>Voice-over and motion graphics</li></ul>
+        <p class="price">Shorts from <b>₱300</b> each<br>Product ad from <b>₱1,500</b></p>
+      </article>
+      <article class="svc reveal" data-cat="video">
+        <div class="top"><span class="ico" aria-hidden="true">📺</span><span class="yours">Your pick</span></div>
+        <h3>YouTube production</h3>
+        <p>Explainers and story videos made end to end: research, script, voice, animation, thumbnails.</p>
+        <ul><li>Fact-checked scripts with sources</li><li>Collage-style and 3D animation</li><li>Two thumbnail options per video</li><li>Title, description and chapters</li></ul>
+        <p class="price">Quoted <b>per video</b>, by length</p>
+      </article>
+      <article class="svc reveal" data-cat="web">
+        <div class="top"><span class="ico" aria-hidden="true">🛟</span><span class="yours">Your pick</span></div>
+        <h3>Care plan</h3>
+        <p>After launch I keep your site up to date, so you never have to touch code.</p>
+        <ul><li>New prices, menus, promos, photos</li><li>Small fixes and checks</li><li>Quick replies on Messenger</li></ul>
+        <p class="price"><b>₱300–500</b> a month · cancel anytime</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="kicker"><b>02</b> / Selected work</p><h2>Everything I've <span class="it">built so far.</span></h2></div>
+      <p>Each project says plainly what it is: live, a prototype, or a concept I made to show what's possible. No invented clients or fake reviews.</p>
+    </div>
+
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button class="chip" data-f="all" aria-pressed="true">All <span class="c">9</span></button>
+      <button class="chip" data-f="web" aria-pressed="false">Websites</button>
+      <button class="chip" data-f="software" aria-pressed="false">Software</button>
+      <button class="chip" data-f="automation" aria-pressed="false">Automation</button>
+      <button class="chip" data-f="video" aria-pressed="false">Video</button>
+    </div>
+
+    <div class="bento">
+      <article class="tile s6 feature reveal" data-cat="software web">
+        <div class="pic"><img src="img/tonaria.jpg" alt="Tonaria promo: a wedding photo matched automatically" loading="lazy"></div>
+        <div class="body">
+          <span class="status wip">Software product · in field testing</span>
+          <h3>Tonaria: edit one photo, the rest match</h3>
+          <p>Event studios print hundreds of photos the same day. Copying one setting to every photo looks wrong when the light changes. Tonaria works out separate corrections for each photo so they all match the one you edited.</p>
+          <p>I built the image engine, a Lightroom Classic plugin, a Windows app and a demo, with 68 automated checks. It runs offline, so client photos never leave the laptop. I also made the brand, logo, a promo video and the website.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Lua</span><span class="tag">Lightroom</span><span class="tag">Windows app</span><span class="tag">Branding</span></div>
+          <a class="more" href="https://mark02benedito-hue.github.io/Tonaria/" target="_blank" rel="noopener">Visit the Tonaria site ↗</a>
+        </div>
+      </article>
+
+      <article class="tile s4 reveal" data-cat="web">
+        <div class="pic stack3">
+          <img src="img/resort-1.jpg" alt="Resort website concept 1 (garden pool)" loading="lazy">
+          <img src="img/resort-2.jpg" alt="Resort website concept 2 (private pool)" loading="lazy">
+          <img src="img/resort-3.jpg" alt="Resort website concept 3 (pool villa)" loading="lazy">
+        </div>
+        <div class="body">
+          <span class="status concept">Website concepts · not commissioned</span>
+          <h3>Three resort website concepts, three different looks</h3>
+          <p>Many private pool resorts in Marikina have hundreds of Google reviews but no website. I designed free drafts for three of them: rates, location, photos and a "Book a date" button to Messenger, checked on phone and desktop. Photos are licensed stand-ins, and the resort names are blurred until an owner says yes.</p>
+          <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">Responsive</span><span class="tag">Free hosting</span></div>
+        </div>
+      </article>
+
+      <article class="tile s2 reveal" data-cat="automation">
+        <div class="term"><span class="g">$</span> weekly-report
+  income ...... by stream
+  hours ....... logged
+  ₱ per hour .. <span class="o">calculated</span>
+  report ...... <span class="g">saved ✓</span></div>
+        <div class="body">
+          <span class="status live">In daily use</span>
+          <h3>Revenue &amp; time tracker</h3>
+          <p>An Excel workbook built by Python that tracks income and hours, works out money per hour, and makes a weekly report with one double-click.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Excel</span></div>
+        </div>
+      </article>
+
+      <article class="tile s3 reveal" data-cat="video">
+        <div class="pic duo">
+          <img src="img/timezones.jpg" alt="Thumbnail: Why Time Zones Exist" loading="lazy">
+          <img src="img/tulip.jpg" alt="Thumbnail: Tulip Mania" loading="lazy">
+        </div>
+        <div class="body">
+          <span class="status live">My own YouTube channel</span>
+          <h3>History documentaries, fact-checked line by line</h3>
+          <p><i>Why Time Zones Exist</i> and <i>Tulip Mania</i>: five-minute collage-style explainers. Every claim is labelled Confirmed, Disputed or Theory, with sources on screen. I did the research, script, narration, animation, music and thumbnails.</p>
+          <div class="tags"><span class="tag">Research</span><span class="tag">Script</span><span class="tag">Animation</span><span class="tag">Thumbnails</span></div>
+        </div>
+      </article>
+
+      <article class="tile s3 reveal" data-cat="video software">
+        <div class="pic shorts">
+          <img src="img/roblox-bell.jpg" alt="Short thumbnail: The bell was the trap" loading="lazy">
+          <img src="img/roblox-lies.jpg" alt="Short thumbnail: My mom has 0 lies left" loading="lazy">
+        </div>
+        <div class="body">
+          <span class="status live">My own Shorts series</span>
+          <h3>A 3D story studio written in code</h3>
+          <p>For my "In This Town" Shorts I built my own animation pipeline: a lit 3D town, characters and camera moves defined in code, captions timed to every word, and music and sound effects I also generate in code.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">Remotion</span><span class="tag">Python</span></div>
+        </div>
+      </article>
+
+      <article class="tile s2 reveal" data-cat="software">
+        <div class="term"><span class="g">$</span> dotnet build -c Release
+  LowBattleSize <span class="g">→ ok</span>
+  field  200 → <span class="o">120</span>
+  siege  150 → <span class="o">100</span>
+  hitches .... <span class="g">gone</span></div>
+        <div class="body">
+          <span class="status live">Built and in use</span>
+          <h3>Game mod in C#</h3>
+          <p>A <i>Mount &amp; Blade II: Bannerlord</i> mod that lets low-end laptops run smaller battles, plus PowerShell scripts that measured and tuned the PC until big battles ran steady.</p>
+          <div class="tags"><span class="tag">C# / .NET</span><span class="tag">PowerShell</span></div>
+        </div>
+      </article>
+
+      <article class="tile s2 reveal" data-cat="video">
+        <div class="body">
+          <span class="status live">Paid campaigns</span>
+          <h3>Clipping for creators</h3>
+          <p>I cut long videos into vertical clips for paid view campaigns on Whop: find the moment that stands alone, hook in the first second, big captions. My clips have reached around 10,000 views.</p>
+          <div class="tags"><span class="tag">Editing</span><span class="tag">Captions</span><span class="tag">Hooks</span></div>
+        </div>
+      </article>
+
+      <article class="tile s2 reveal" data-cat="video software">
+        <div class="body">
+          <span class="status live">Reusable tool</span>
+          <h3>15-second promo maker</h3>
+          <p>A Python and FFmpeg script that renders a product promo with voice-over and music in square and vertical sizes, ready for Facebook, Reels and TikTok.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">FFmpeg</span><span class="tag">Pillow</span></div>
+        </div>
+      </article>
+
+      <article class="tile s6 reveal" data-cat="automation">
+        <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center">
+          <div>
+            <span class="status live">Runs my business</span>
+            <h3 style="margin-top:12px">My own AI business workspace</h3>
+          </div>
+          <div>
+            <p>One organised system for seven small businesses, each with its own rules, templates, checklists and step-by-step process, so nothing gets published, spent or sent without a check. I can set up the same kind of system for your team.</p>
+            <div class="tags"><span class="tag">Process design</span><span class="tag">Templates</span><span class="tag">AI tooling</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="process" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="kicker"><b>03</b> / Process</p><h2>From first message <span class="it">to launch.</span></h2></div>
+      <p>You don't need to know anything about code. You tell me what you need, I show you, you decide.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="big">01</div><h3>Free draft</h3><p>Tell me about your business. I make a quick draft so you can see it before paying anything.</p></div>
+      <div class="step reveal"><div class="big">02</div><h3>Clear quote</h3><p>A fixed price and a delivery date. 50% down by GCash, Maya or bank transfer to start.</p></div>
+      <div class="step reveal"><div class="big">03</div><h3>Build &amp; test</h3><p>I build it with your real photos and details, then test it on phones and computers.</p></div>
+      <div class="step reveal"><div class="big">04</div><h3>Launch</h3><p>You approve, pay the other half, and it goes live. You own your content and your domain.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding-top:40px">
+  <div class="wrap about">
+    <div class="reveal">
+      <p class="kicker"><b>04</b> / About me</p>
+      <p class="lead" style="margin-top:22px">I'm a self-taught builder from Marikina who learned by <span class="it">shipping real things:</span> a photo-editing product, websites, videos and the tools behind them.</p>
+    </div>
+    <div class="reveal">
+      <p class="m">I work with AI tools every day, which is why I can deliver in days instead of weeks and keep prices fair for small businesses. But AI doesn't replace checking. I read the code, test it, and fix it before it reaches you.</p>
+      <ul class="promises">
+        <li><span>01</span>Honest timelines and prices. If something isn't possible, I'll say so.</li>
+        <li><span>02</span>No surprise costs. I use free hosting and free tools wherever I can.</li>
+        <li><span>03</span>Your photos and data stay private and are only used for your project.</li>
+        <li><span>04</span>Licensed images and music only, with credits written down.</li>
+        <li><span>05</span>You own what you paid for.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div class="ring" aria-hidden="true"></div>
+      <p class="kicker" style="color:#5A2A0E">Let's work together</p>
+      <h2 style="margin-top:18px" id="ctaTitle">Want a free draft <span class="it">of your website?</span></h2>
+      <p>Send me your business name and your Facebook page. I'll reply within a day with a draft idea and a price. No pressure if it's not for you.</p>
+      <div class="ctas">
+        <a class="btn" href="mailto:mark02benedito@gmail.com?subject=Project%20inquiry">Email me on Gmail ↗</a>
+        <a class="btn ghost" href="https://m.me/xnd.morinfrs10" target="_blank" rel="noopener">Messenger</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mark Benedito · Marikina, Philippines</span>
+    <span>Resort sites are unsolicited concepts with licensed stand-in photos. YouTube videos are from my own channels.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const intro = document.getElementById('intro');
+  const body = document.body;
+
+  /* ---------- copy that changes with the visitor's pick ---------- */
+  const NEEDS = {
+    web:        { name: 'Websites',        h: ['Let\'s get your', 'business <span class="it">found</span>', '<span class="it">on Google.</span>'],        cta: 'Want a free draft <span class="it">of your website?</span>' },
+    software:   { name: 'Custom software', h: ['Let\'s build the', 'tool your team', '<span class="it">keeps wishing for.</span>'],               cta: 'Tell me the job <span class="it">you want gone.</span>' },
+    automation: { name: 'Automation',      h: ['Let\'s make your', 'spreadsheets', '<span class="it">do the work.</span>'],                    cta: 'Send me the sheet <span class="it">you dread.</span>' },
+    video:      { name: 'Video',           h: ['Let\'s make videos', 'people <span class="it">actually</span>', '<span class="it">watch to the end.</span>'], cta: 'Let\'s plan <span class="it">your next video.</span>' }
+  };
+  const DEFAULT = { h: [document.getElementById('h1a').innerHTML, document.getElementById('h1b').innerHTML, document.getElementById('h1c').innerHTML], cta: document.getElementById('ctaTitle').innerHTML };
+
+  function applyNeed(need) {
+    const n = NEEDS[need];
+    if (n) body.dataset.need = need; else delete body.dataset.need;
+    const h = n ? n.h : DEFAULT.h;
+    ['h1a','h1b','h1c'].forEach((id, i) => document.getElementById(id).innerHTML = h[i]);
+    document.getElementById('ctaTitle').innerHTML = n ? n.cta : DEFAULT.cta;
+    document.getElementById('picked').classList.toggle('on', !!n);
+    document.getElementById('pickedName').textContent = n ? n.name : '';
+    document.querySelectorAll('.svc').forEach(s => s.classList.toggle('match', !!n && s.dataset.cat === need));
+    filterWork(n ? need : 'all');
+  }
+
+  /* ---------- work filter ---------- */
+  const chips = document.querySelectorAll('.chip');
+  const tiles = document.querySelectorAll('.tile');
+  chips.forEach(c => {
+    const f = c.dataset.f;
+    if (f !== 'all') c.insertAdjacentHTML('beforeend', ` <span class="c">${[...tiles].filter(t => t.dataset.cat.split(' ').includes(f)).length}</span>`);
+    c.addEventListener('click', () => filterWork(f));
+  });
+  function filterWork(f) {
+    chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.f === f));
+    tiles.forEach(t => t.classList.toggle('dim', f !== 'all' && !t.dataset.cat.split(' ').includes(f)));
+  }
+
+  /* ---------- intro open / close ---------- */
+  function closeIntro(need) {
+    if (intro.classList.contains('out')) return;
+    if (need) { applyNeed(need); sessionStorage.setItem('need', need); }
+    sessionStorage.setItem('introSeen', '1');
+    intro.classList.add('out');
+    body.classList.remove('locked');
+    window.scrollTo(0, 0);
+    setTimeout(() => { intro.classList.add('gone'); running = false; document.querySelector('.hero h1').focus({ preventScroll: true }); }, reduce ? 0 : 1000);
+  }
+  document.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => closeIntro(b.dataset.need)));
+  document.getElementById('skip').addEventListener('click', () => closeIntro());
+  document.getElementById('clearPick').addEventListener('click', () => { applyNeed(null); sessionStorage.removeItem('need'); });
+  addEventListener('keydown', e => {
+    if (intro.classList.contains('out')) return;
+    if (e.key === 'Escape') closeIntro();
+    const i = ['1','2','3','4'].indexOf(e.key);
+    if (i > -1) closeIntro(['web','software','automation','video'][i]);
+  });
+
+  if (sessionStorage.getItem('introSeen')) {
+    intro.classList.add('out', 'gone'); body.classList.remove('locked');
+    const saved = sessionStorage.getItem('need'); if (saved) applyNeed(saved);
+  } else {
+    setTimeout(() => document.querySelector('.choice').focus({ preventScroll: true }), reduce ? 0 : 1300);
+  }
+
+  /* ---------- typing line ---------- */
+  const lines = ['> a website for a resort in Marikina', '> an Excel tracker that builds its own report', '> a Lightroom plugin for a photo studio', '> 30 vertical clips from one podcast', '> a booking form that lands in Google Sheets'];
+  const typed = document.getElementById('typed');
+  let li = 0, ci = 0, del = false;
+  (function type() {
+    if (intro.classList.contains('gone')) return;
+    const s = lines[li];
+    if (reduce) { typed.textContent = s; return; }
+    typed.textContent = s.slice(0, ci);
+    if (!del && ci < s.length) ci++;
+    else if (!del) { del = true; return setTimeout(type, 1600); }
+    else if (ci > 0) ci--;
+    else { del = false; li = (li + 1) % lines.length; }
+    setTimeout(type, del ? 22 : 45);
+  })();
+
+  /* ---------- interactive dot field ---------- */
+  const cv = document.getElementById('dots'), ctx = cv.getContext('2d');
+  let W, H, dpr, pts = [], mouse = { x: -999, y: -999 }, running = true;
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pts = []; const g = W < 600 ? 24 : 30;
+    for (let y = g / 2; y < H; y += g) for (let x = g / 2; x < W; x += g) pts.push({ ox: x, oy: y, x, y });
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    const R = W < 600 ? 110 : 170;
+    for (const p of pts) {
+      const dx = p.ox - mouse.x, dy = p.oy - mouse.y, d = Math.hypot(dx, dy);
+      let tx = p.ox, ty = p.oy, k = 0;
+      if (d < R) { k = 1 - d / R; tx += dx / (d || 1) * k * 26; ty += dy / (d || 1) * k * 26; }
+      if (!reduce) ty += Math.sin(t / 1400 + p.ox / 90) * 2;
+      p.x += (tx - p.x) * .14; p.y += (ty - p.y) * .14;
+      ctx.fillStyle = k > 0 ? `rgba(255,106,43,${.25 + k * .75})` : 'rgba(243,237,226,.13)';
+      ctx.beginPath(); ctx.arc(p.x, p.y, 1.1 + k * 2.2, 0, 7); ctx.fill();
+    }
+    if (running && !reduce) requestAnimationFrame(draw);
+  }
+  if (!intro.classList.contains('gone')) {
+    size(); requestAnimationFrame(draw);
+    addEventListener('resize', size);
+    intro.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    intro.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+  }
+
+  /* ---------- hero glow follows the cursor ---------- */
+  const glow = document.getElementById('glow');
+  if (!reduce) addEventListener('pointermove', e => {
+    glow.style.transform = `translate(${(e.clientX / innerWidth - .5) * -80}px, ${(e.clientY / innerHeight - .5) * 60}px)`;
+  });
+
+  /* ---------- scroll reveal ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
